@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE INTERNET REGRETS THIS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  cursor:crosshair;
+}
+
+html, body{
+  width:100%;
+  overflow-x:hidden; /* 🔥 KILLS EXTRA SCREENS */
+}
+
+body{
+  margin:0;
+  font-family:"Comic Neue",cursive;
+  background:repeating-linear-gradient(
+    30deg,
+    red,
+    yellow 15px,
+    lime 30px,
+    cyan 45px,
+    magenta 60px
+  );
+  animation:shake .15s infinite;
+}
+
+/* Reduce shake on small screens */
+@media (max-width:600px){
+  body{
+    animation:shake .4s infinite;
+  }
+}
+
+@keyframes shake{
+  0%{transform:translate(1px,-1px)}
+  25%{transform:translate(-1px,2px)}
+  50%{transform:translate(2px,-1px)}
+  75%{transform:translate(-2px,1px)}
+  100%{transform:translate(1px,-2px)}
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  background:black;
+  padding:10px;
+  border-bottom:6px dashed lime;
+}
+
+nav a{
+  color:yellow;
+  font-size:clamp(12px,4vw,18px);
+  background:red;
+  padding:8px 12px;
+  transform:rotate(3deg);
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:20px;
+  font-family:"Press Start 2P",cursive;
+  color:yellow;
+  text-shadow:3px 3px red,-3px -3px cyan;
+  font-size:clamp(14px,4vw,24px);
+}
+
+/* CONTENT CARDS */
+.section{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:10px;
+}
+
+.card{
+  flex:1 1 220px;
+  min-width:200px;
+  background:linear-gradient(45deg,hotpink,lime);
+  border:6px dotted black;
+  padding:15px;
+  transform:rotate(-2deg);
+  text-align:center;
+}
+
+/* SIGNUP */
+.signup{
+  margin:20px auto;
+  padding:15px;
+  background:black;
+  color:white;
+  border:6px ridge red;
+  max-width:500px;
+}
+
+.signup h3{
+  text-align:center;
+}
+
+.signup input{
+  padding:10px;
+  font-size:16px;
+  width:100%;
+  margin-bottom:10px;
+}
+
+.signup button{
+  width:100%;
+  padding:12px;
+  font-size:18px;
+  background:red;
+  color:lime;
+  border:4px solid yellow;
+}
+
+.loader,
+.success{
+  display:none;
+  margin-top:10px;
+  padding:10px;
+  text-align:center;
+}
+
+.loader{
+  background:yellow;
+  color:black;
+}
+
+.success{
+  background:lime;
+  color:black;
+  font-weight:bold;
+}
+
+/* BUBBLES */
+.bubble{
+  position:fixed; /* 🔥 prevents overflow */
+  width:clamp(100px,25vw,180px);
+  height:clamp(100px,25vw,180px);
+  border-radius:50%;
+  background:radial-gradient(circle at top,white,hotpink,purple);
+  border:4px solid black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-weight:bold;
+  color:yellow;
+  z-index:10;
+  user-select:none;
+}
+
+/* FOOTER */
+footer{
+  background:black;
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:20px;
+  border-top:6px dashed red;
+  font-size:clamp(12px,3vw,16px);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#">HOME??</a>
+  <a href="#">ABOUT???</a>
+  <a href="#">CONTACT?!</a>
+  <a href="#">HELP!!!</a>
+</nav>
+
+<div class="hero">
+  THIS WEBSITE ILLEGAL
+</div>
+
+<div class="section">
+  <div class="card">Terrible UX</div>
+  <div class="card">Awful Colors</div>
+  <div class="card">Why Are You Here</div>
+</div>
+
+<div class="signup">
+  <h3>SUPER TRUSTED SIGN UP 😈</h3>
+  <input type="email" placeholder="enter email at your own risk">
+  <button onclick="startSignup()">SUBMIT</button>
+
+  <div class="loader" id="loader"></div>
+  <div class="success" id="success">✔ SUCCESS — YOU ARE SCAMED 😭</div>
+</div>
+
+<footer>
+  © 3026 Built With Regret
+</footer>
+
+<script>
+/* FAKE SIGNUP */
+function startSignup(){
+  const loader=document.getElementById("loader");
+  const success=document.getElementById("success");
+  loader.style.display="block";
+  success.style.display="none";
+
+  const steps=[
+    "Reading all memories...",
+    "Scanning emails...",
+    "Decrypting passwords...",
+    "Stealing cookies..."
+  ];
+
+  let i=0;
+  loader.textContent=steps[i];
+
+  const interval=setInterval(()=>{
+    i++;
+    if(i<steps.length){
+      loader.textContent=steps[i];
+    }else{
+      clearInterval(interval);
+      loader.style.display="none";
+      success.style.display="block";
+    }
+  },1000);
+}
+
+/* BUBBLES */
+const insults=["Too slow 😝","Missed 😂","Skill issue 💀","Cursor weak"];
+let bubble;
+
+function createBubble(){
+  if(bubble) bubble.remove();
+
+  bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.textContent=insults[Math.floor(Math.random()*insults.length)];
+  document.body.appendChild(bubble);
+
+  let size=bubble.offsetWidth;
+  let bx=Math.random()*(window.innerWidth-size);
+  let by=Math.random()*(window.innerHeight-size);
+
+  bubble.style.left=bx+"px";
+  bubble.style.top=by+"px";
+
+  document.onmousemove=(e)=>{
+    const dx=bx+size/2-e.clientX;
+    const dy=by+size/2-e.clientY;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+
+    if(dist<size){
+      bx=Math.max(0,Math.min(window.innerWidth-size,bx+dx*.5));
+      by=Math.max(0,Math.min(window.innerHeight-size,by+dy*.5));
+      bubble.style.left=bx+"px";
+      bubble.style.top=by+"px";
+    }
+  };
+}
+
+createBubble();
+</script>
+
+</body>
+</html>
